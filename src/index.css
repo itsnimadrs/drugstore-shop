@@ -1,3 +1,44 @@
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ---------- Persian admin panel base ---------- */
+html {
+  direction: rtl;
+}
+
+body {
+  font-family: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #f1f5f9;
+}
+
+/* Persian digits keep proper shaping inside numbers */
+.tnum {
+  font-feature-settings: "tnum";
+}
+
+/* Slim scrollbars for the admin tables */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Flowbite table polish (admin section only) */
+.flowbite-admin table td,
+.flowbite-admin table th {
+  vertical-align: middle;
+}
