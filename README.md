@@ -1,70 +1,59 @@
-# Getting Started with Create React App
+# Drugstore Shop 💊
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full online pharmacy storefront with an admin panel, built with **React 18**, **Redux Toolkit**, **React Query** and **Tailwind CSS**.
 
-## Available Scripts
+Customers browse products by category, view details, manage a cart and go through checkout and payment. Admins sign in to a protected panel to manage products, prices, stock and orders.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+**Storefront**
+- Product catalog with categories and subcategories
+- Product detail pages with image slider (Swiper)
+- Shopping cart with quantity controls, persisted in local storage
+- Checkout flow: order finalization, payment, success / failure pages
+- Pagination, loading skeletons and toast notifications
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+**Admin panel** (protected route, JWT login with refresh token)
+- Products table with add / edit / delete modals
+- Inline price and stock (availability) editing
+- Orders list with waiting and delivered tabs
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech stack
 
-### `npm test`
+| Area | Tools |
+| --- | --- |
+| UI | React 18, Tailwind CSS, MUI, Flowbite, Headless UI |
+| State | Redux Toolkit, redux-persist, Zustand, Context API |
+| Data | Axios, TanStack React Query |
+| Routing | React Router v6 (lazy-loaded routes, private routes) |
+| Forms | Yup, validator |
+| Language | JavaScript + TypeScript |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting started
 
-### `npm run build`
+```bash
+git clone https://github.com/itsnimadrs/drugstore-shop.git
+cd drugstore-shop
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The app runs at `http://localhost:3000` and expects the REST API at `http://localhost:8000/api` (set in `src/api/api.js`).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+  api/          axios instances and endpoints
+  components/   UI components (cards, modals, tables, header, sidebar)
+  features/     Redux slices (auth, cart, products, categories)
+  pages/        storefront and admin pages
+  layouts/      main and admin layouts
+  Routes/       app routing
+  services/     API service helpers
+```
 
-### `npm run eject`
+## Author
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Nima Rajabi** — Front-End Developer (React · TypeScript · Next.js)
+[Portfolio](https://github.com/itsnimadrs/Portfolio) · [GitHub](https://github.com/itsnimadrs)
