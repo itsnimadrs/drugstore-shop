@@ -272,3 +272,20 @@ export function formatToman(value) {
     return `${value} تومان`;
   }
 }
+
+/* Paged list used by features/product/Product-Slice (Price & Availability table) */
+export const PagedProductsRequest = async (params) => {
+  try {
+    const response = await axios.get(`${PRODUCTS_URL}?${params ?? ""}`);
+    const allData = response.data;
+    return {
+      products: allData.data.products,
+      count: allData.length,
+    };
+  } catch (error) {
+    return {
+      error: true,
+      message: error.message,
+    };
+  }
+};
