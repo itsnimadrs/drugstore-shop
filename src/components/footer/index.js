@@ -22,14 +22,14 @@ const Footer = () => {
               <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
                 منابع
               </h2>
-              <ul class="text-gray-500 dark:text-gray-400 font-medium">
+              <ul class="text-gray-600 dark:text-gray-400 font-medium">
                 <li class="mb-4">
-                  <a href="https://flowbite.com/" class="hover:underline">
+                  <a href="https://flowbite.com/" class="inline-block py-2 hover:underline">
                     Flowbite
                   </a>
                 </li>
                 <li>
-                  <a href="https://tailwindcss.com/" class="hover:underline">
+                  <a href="https://tailwindcss.com/" class="inline-block py-2 hover:underline">
                     Tailwind CSS
                   </a>
                 </li>
@@ -39,7 +39,7 @@ const Footer = () => {
               <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
                 ما رو فالو کنید
               </h2>
-              <ul class="text-gray-500 dark:text-gray-400 font-medium">
+              <ul class="text-gray-600 dark:text-gray-400 font-medium">
                 <li class="mb-4">
                   <a
                     href="https://github.com/themesberg/flowbite"
@@ -51,7 +51,7 @@ const Footer = () => {
                 <li>
                   <a
                     href="https://discord.gg/4eeurUVvTy"
-                    class="hover:underline"
+                    class="inline-block py-2 hover:underline"
                   >
                     Discord
                   </a>
@@ -62,14 +62,14 @@ const Footer = () => {
               <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
                 قوانین
               </h2>
-              <ul class="text-gray-500 dark:text-gray-400 font-medium">
+              <ul class="text-gray-600 dark:text-gray-400 font-medium">
                 <li class="mb-4">
-                  <a href="#" class="hover:underline">
+                  <a href="#" class="inline-block py-2 hover:underline">
                     Privacy Policy
                   </a>
                 </li>
                 <li>
-                  <a href="#" class="hover:underline">
+                  <a href="#" class="inline-block py-2 hover:underline">
                     Terms &amp; Conditions
                   </a>
                 </li>
@@ -79,9 +79,9 @@ const Footer = () => {
         </div>
         <hr class="my-6 border-gray-200 sm:mx-auto dark:border-gray-700 lg:my-8" />
         <div class="sm:flex sm:items-center sm:justify-between">
-          <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">
+          <span class="text-sm text-gray-600 sm:text-center dark:text-gray-400">
             © 2024{" "}
-            <a href="https://flowbite.com/" class="hover:underline">
+            <a href="https://flowbite.com/" class="inline-block py-2 hover:underline">
               Drug Store
             </a>
             . All Rights Reserved.
@@ -89,7 +89,7 @@ const Footer = () => {
           <div class="flex mt-4 sm:justify-center sm:mt-0">
             <a
               href="#"
-              class="text-gray-500 hover:text-gray-900 dark:hover:text-white"
+              class="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:text-gray-900 dark:hover:text-white"
             >
               <svg
                 class="w-4 h-4"
@@ -108,7 +108,7 @@ const Footer = () => {
             </a>
             <a
               href="#"
-              class="text-gray-500 hover:text-gray-900 dark:hover:text-white ms-5"
+              class="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:text-gray-900 dark:hover:text-white"
             >
               <svg
                 class="w-4 h-4"
@@ -123,7 +123,7 @@ const Footer = () => {
             </a>
             <a
               href="#"
-              class="text-gray-500 hover:text-gray-900 dark:hover:text-white ms-5"
+              class="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:text-gray-900 dark:hover:text-white"
             >
               <svg
                 class="w-4 h-4"
@@ -142,7 +142,7 @@ const Footer = () => {
             </a>
             <a
               href="#"
-              class="text-gray-500 hover:text-gray-900 dark:hover:text-white ms-5"
+              class="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:text-gray-900 dark:hover:text-white"
             >
               <svg
                 class="w-4 h-4"
@@ -161,7 +161,7 @@ const Footer = () => {
             </a>
             <a
               href="#"
-              class="text-gray-500 hover:text-gray-900 dark:hover:text-white ms-5"
+              class="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:text-gray-900 dark:hover:text-white"
             >
               <svg
                 class="w-4 h-4"

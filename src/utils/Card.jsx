@@ -52,28 +52,28 @@ function ProductCard({ product, onAddToCart }) {
         className="relative block h-56 overflow-hidden bg-slate-50"
       >
         <ProductImage product={product} />
-        <span className="absolute right-3 top-3 rounded-full bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-white">
+        <span className="absolute right-3 top-3 rounded-full bg-slate-900/80 px-2.5 py-1 text-xs font-bold text-white">
           {product.categoryName}
         </span>
         {outOfStock && (
-          <span className="absolute left-3 top-3 rounded-full bg-rose-500 px-2.5 py-1 text-[11px] font-bold text-white">
+          <span className="absolute left-3 top-3 rounded-full bg-rose-600 px-2.5 py-1 text-xs font-bold text-white">
             ناموجود
           </span>
         )}
       </Link>
 
       <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <Link to={`/Productdetails/${product._id}`}>
+        <Link to={`/Productdetails/${product._id}`} className="block py-1.5">
           <h3 className="truncate text-base font-bold text-slate-800 transition group-hover:text-emerald-600">
             {product.name}
           </h3>
         </Link>
-        <span className="text-xs text-slate-400">برند: {product.brand}</span>
+        <span className="text-xs text-slate-500">برند: {product.brand}</span>
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <span
             className={`text-base font-black ${
-              outOfStock ? "text-slate-400 line-through" : "text-emerald-600"
+              outOfStock ? "text-slate-500 line-through" : "text-emerald-600"
             }`}
           >
             {formatToman(product.price)}
@@ -82,7 +82,7 @@ function ProductCard({ product, onAddToCart }) {
             type="button"
             disabled={outOfStock}
             onClick={() => onAddToCart(product)}
-            className="shrink-0 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-slate-900 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
+            className="min-h-[44px] shrink-0 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-slate-900 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600"
           >
             {outOfStock ? "ناموجود" : "افزودن به سبد"}
           </button>
@@ -210,7 +210,7 @@ export default function Pcard() {
           <p className="text-base font-bold text-slate-700">
             محصولی مطابق جستجو و فیلترها پیدا نشد
           </p>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-500">
             عبارت جستجو یا فیلترها را تغییر دهید
           </p>
           {hasActiveFilters && (
@@ -243,7 +243,7 @@ export default function Pcard() {
             type="button"
             disabled={safePage <= 1}
             onClick={() => setPage(safePage - 1)}
-            className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 transition hover:border-emerald-400 disabled:opacity-40"
+            className="min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 transition hover:border-emerald-400 disabled:opacity-40"
           >
             قبلی
           </button>
@@ -254,7 +254,7 @@ export default function Pcard() {
             type="button"
             disabled={safePage >= totalPages}
             onClick={() => setPage(safePage + 1)}
-            className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 transition hover:border-emerald-400 disabled:opacity-40"
+            className="min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 transition hover:border-emerald-400 disabled:opacity-40"
           >
             بعدی
           </button>

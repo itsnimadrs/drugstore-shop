@@ -86,14 +86,14 @@ export default function Header() {
         <nav className="order-2 mr-auto flex items-center gap-2 md:order-3">
           <Link
             to="/admin"
-            className="flex items-center gap-2 rounded-xl border border-slate-700 px-3 py-2 text-sm text-slate-200 transition hover:border-emerald-500/60 hover:text-white"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl border border-slate-700 px-3 py-2 text-sm text-slate-200 transition hover:border-emerald-500/60 hover:text-white"
           >
             <UserIcon />
             <span className="hidden sm:inline">ادمین</span>
           </Link>
           <Link
             to="/cart"
-            className="relative flex items-center gap-2 rounded-xl bg-emerald-500 px-3 py-2 text-sm font-medium text-slate-900 transition hover:bg-emerald-400"
+            className="relative flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3 py-2 text-sm font-medium text-slate-900 transition hover:bg-emerald-400"
           >
             <CartIcon />
             <span className="hidden sm:inline">سبد خرید</span>
@@ -124,11 +124,11 @@ export default function Header() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جستجوی دارو، برند یا دسته‌بندی…"
-              className="w-full rounded-xl border border-slate-700 bg-slate-800 py-2.5 pr-10 pl-20 text-sm text-white placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"
+              className="w-full rounded-xl border border-slate-700 min-h-[48px] bg-slate-800 py-3 pr-10 pl-20 text-sm text-white placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"
             />
             <button
               type="submit"
-              className="absolute inset-y-1 left-1 rounded-lg bg-slate-700 px-4 text-sm text-white transition hover:bg-emerald-500 hover:text-slate-900"
+              className="absolute inset-y-1 left-1 min-w-[64px] rounded-lg bg-slate-700 px-4 text-sm text-white transition hover:bg-emerald-500 hover:text-slate-900"
             >
               جستجو
             </button>

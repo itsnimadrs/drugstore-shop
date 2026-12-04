@@ -25,7 +25,7 @@ const SORT_OPTIONS = [
 ];
 
 const itemClass = (active) =>
-  `flex w-full items-center justify-between rounded-lg border px-3 py-2 text-sm transition ${
+  `flex min-h-[44px] w-full items-center justify-between rounded-lg border px-3 py-2 text-sm transition ${
     active
       ? "border-emerald-500 bg-emerald-50 font-bold text-emerald-700"
       : "border-slate-200 text-slate-600 hover:border-slate-300"
@@ -108,7 +108,7 @@ export default function Sidebar() {
                 className={itemClass(!current.category)}
               >
                 <span>همه محصولات</span>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-500">
                   {faNumber(products.length)}
                 </span>
               </button>
@@ -125,7 +125,7 @@ export default function Sidebar() {
                     className={itemClass(isActive)}
                   >
                     <span>{category.name}</span>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-slate-500">
                       {faNumber(countFor(category._id))}
                     </span>
                   </button>
@@ -135,7 +135,7 @@ export default function Sidebar() {
           </ul>
         )}
         {categoriesQuery.data?.demo && (
-          <p className="mt-2 text-[11px] leading-5 text-amber-600">
+          <p className="mt-2 text-xs leading-5 text-amber-800">
             حالت نمایشی — بک‌اند در دسترس نیست
           </p>
         )}
@@ -152,7 +152,7 @@ export default function Sidebar() {
                 key={range.key}
                 type="button"
                 onClick={() => updateParams({ min: range.min, max: range.max })}
-                className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                className={`min-h-[44px] rounded-full border px-3 py-2 text-xs transition ${
                   isActive
                     ? "border-emerald-500 bg-emerald-50 font-bold text-emerald-700"
                     : "border-slate-200 text-slate-600 hover:border-slate-300"
@@ -194,7 +194,7 @@ export default function Sidebar() {
         <select
           value={current.sort}
           onChange={(event) => updateParams({ sort: event.target.value })}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+          className="min-h-[44px] w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
         >
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -208,7 +208,7 @@ export default function Sidebar() {
         <button
           type="button"
           onClick={clearFilters}
-          className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-bold text-rose-600 transition hover:bg-rose-100"
+          className="min-h-[44px] rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700 transition hover:bg-rose-100"
         >
           حذف همه فیلترها
         </button>
