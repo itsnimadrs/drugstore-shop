@@ -165,7 +165,7 @@ function AddProduct() {
 
   return (
     <>
-      <div className="w-4/5 flex justify-between items-center p-5 xl mb-4">
+      <div className="w-full sm:w-4/5 flex justify-between items-center p-3 sm:p-5 mb-4">
        
         <Button
           onClick={() => setOpenModal(true)}
@@ -204,9 +204,9 @@ function AddProduct() {
                 />
               </label>
             </div>
-            <div className="w-full flex">
-              <div className="w-1/2 flex flex-col">
-                <label className="w-11/12 block text-sm font-medium text-gray-700 mb-1">
+            <div className="w-full flex flex-col sm:flex-row">
+              <div className="w-full sm:w-1/2 flex flex-col">
+                <label className="w-full sm:w-11/12 block text-sm font-medium text-gray-700 mb-1">
                   دسته بندی:
                   <select
                     value={selectedCategory}
@@ -258,7 +258,7 @@ function AddProduct() {
                   </select>
                 </label>
               </div>
-              <div className="w-1/2">
+              <div className="w-full sm:w-1/2">
                 {/* Subcategory dropdown */}
                 <label className="w-full block text-sm font-medium text-gray-700 mb-1">
                   Subcategory:
@@ -295,9 +295,9 @@ function AddProduct() {
               </div>
             </div>
 
-            <div className="w-full flex">
-              <div className="w-1/2">
-                <label className="w-11/12 block text-sm font-medium text-gray-700 mb-1">
+            <div className="w-full flex flex-col sm:flex-row">
+              <div className="w-full sm:w-1/2">
+                <label className="w-full sm:w-11/12 block text-sm font-medium text-gray-700 mb-1">
                   قیمت:
                   <input
                     type="number"
@@ -307,7 +307,7 @@ function AddProduct() {
                   />
                 </label>
               </div>
-              <div className="w-1/2">
+              <div className="w-full sm:w-1/2">
                 <label className=" block text-sm font-medium text-gray-700 mb-1">
                   موجودی:
                   <input
@@ -339,9 +339,9 @@ function AddProduct() {
                 onChange={(e) => setProductImages(e.target.files)}
               />
             </label>
-            <div className="w-2/4 mx-auto">
+            <div className="w-full sm:w-2/4 mx-auto mt-2">
               <button
-                className="bg-green-400 w-full hover:bg-green-500"
+                className="bg-green-400 w-full min-h-[44px] rounded-md hover:bg-green-500"
                 type="submit"
                 onClick={handleAddProduct}>
                 اضافه کردن محصول

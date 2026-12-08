@@ -121,11 +121,11 @@ export default function ProductFormModal({ open, product, onClose }) {
       }}
       className="font-[inherit]"
     >
-      <Modal.Header className="border-b border-slate-200 pb-3">
-        <div className="flex items-center gap-3">
+      <Modal.Header className="border-b border-slate-200 p-4 pb-3 sm:p-5">
+        <div className="flex min-w-0 items-center gap-3">
           <div
             className={[
-              "w-10 h-10 rounded-xl flex items-center justify-center border",
+              "w-10 h-10 shrink-0 rounded-xl flex items-center justify-center border",
               isEdit
                 ? "bg-sky-50 border-sky-200 text-sky-600"
                 : "bg-emerald-50 border-emerald-200 text-emerald-600",
@@ -141,8 +141,8 @@ export default function ProductFormModal({ open, product, onClose }) {
               </svg>
             )}
           </div>
-          <div>
-            <h3 className="text-lg font-extrabold text-slate-900">
+          <div className="min-w-0">
+            <h3 className="truncate text-base sm:text-lg font-extrabold text-slate-900">
               {isEdit ? `ویرایش «${product?.name}»` : "افزودن کالای جدید"}
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -152,7 +152,7 @@ export default function ProductFormModal({ open, product, onClose }) {
         </div>
       </Modal.Header>
 
-      <Modal.Body>
+      <Modal.Body className="p-4 sm:p-6">
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -179,7 +179,7 @@ export default function ProductFormModal({ open, product, onClose }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div>
               <label className={labelClass}>دسته‌بندی *</label>
               <select
@@ -249,12 +249,12 @@ export default function ProductFormModal({ open, product, onClose }) {
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-200">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 pt-3 border-t border-slate-200">
             <button
               type="button"
               onClick={onClose}
               disabled={mutation.isPending}
-              className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-50"
+              className="min-h-[44px] w-full sm:w-auto rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-50"
             >
               انصراف
             </button>
@@ -262,7 +262,7 @@ export default function ProductFormModal({ open, product, onClose }) {
               type="submit"
               disabled={mutation.isPending}
               className={[
-                "inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-bold text-white shadow transition-colors disabled:opacity-60",
+                "inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-sm font-bold text-white shadow transition-colors disabled:opacity-60",
                 isEdit ? "bg-sky-600 hover:bg-sky-700" : "bg-emerald-600 hover:bg-emerald-700",
               ].join(" ")}
             >

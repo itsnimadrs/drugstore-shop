@@ -28,17 +28,19 @@ function ProductsPrice() {
 
   return (
     <div>
-      <div className="w-full h-[100px] flex justify-end items-end pl-10 ">
-        <button className="w-[150px] text-white h-[50px] bg-green-500">
+      <div className="w-full flex justify-end items-end py-4 pl-4 sm:pl-10">
+        <button className="w-full sm:w-[150px] text-white min-h-[44px] sm:h-[50px] bg-green-500">
           ذخیره
         </button>
       </div>
+      <div className="w-full overflow-x-auto">
       <DataTable
         title="جدول محصولات"
         columns={columns}
         data={data}
         pagination
       />
+      </div>
     </div>
   );
 }
