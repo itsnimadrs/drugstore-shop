@@ -11,7 +11,7 @@ export default function OrdersTab() {
       title="مدیریت سفارش‌ها"
       subtitle="پیگیری سفارش‌های در انتظار ارسال و تحویل‌شده"
     >
-      <div className="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden p-2">
+      <div className="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden p-2 [&_[role=tablist]]:flex-nowrap [&_[role=tablist]]:overflow-x-auto [&_[role=tab]]:whitespace-nowrap">
         <Tabs aria-label="Default tabs" style="default">
           <Tabs.Item active title="سفارش‌های تحویل داده شده">
             <DeliveredOrder />

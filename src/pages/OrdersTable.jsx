@@ -7,8 +7,8 @@ function OrdersTable() {
   const [setShowModal] = useState(false);
   return (
     <>
-      <div className="overflow-x-auto mb-10 mt-2">
-        <Table>
+      <div className="w-full overflow-x-auto mb-10 mt-2">
+        <Table className="min-w-[560px]">
           <Table.Head>
             <Table.HeadCell></Table.HeadCell>
             <Table.HeadCell> زمان ثبت سفارش</Table.HeadCell>

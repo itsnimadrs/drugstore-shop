@@ -192,7 +192,7 @@ const EditProductModal = ({ show, productData, onClose }) => {
 
   return (
     <Modal
-      className={`w-[600px] mt-24 mx-auto bg-white p-8 flex flex-col`}
+      className={`w-[calc(100%-2rem)] max-w-[600px] max-h-[85vh] overflow-y-auto mt-8 sm:mt-24 mx-auto bg-white p-4 sm:p-8 rounded-lg flex flex-col outline-none`}
       isOpen={show}
       onRequestClose={onClose}
       contentLabel="Edit Product">
@@ -220,9 +220,9 @@ const EditProductModal = ({ show, productData, onClose }) => {
             />
           </label>
         </div>
-        <div className="w-full flex">
-          <div className="w-1/2 flex flex-col">
-            <label className="w-11/12 block text-sm font-medium text-gray-700 mb-1">
+        <div className="w-full flex flex-col sm:flex-row">
+          <div className="w-full sm:w-1/2 flex flex-col">
+            <label className="w-full sm:w-11/12 block text-sm font-medium text-gray-700 mb-1">
               دسته بندی:
               <select
                 value={selectedCategory}
@@ -274,7 +274,7 @@ const EditProductModal = ({ show, productData, onClose }) => {
               </select>
             </label>
           </div>
-          <div className="w-1/2">
+          <div className="w-full sm:w-1/2">
             <label className="w-full block text-sm font-medium text-gray-700 mb-1">
               Subcategory:
               <select
@@ -310,9 +310,9 @@ const EditProductModal = ({ show, productData, onClose }) => {
           </div>
         </div>
 
-        <div className="w-full flex">
-          <div className="w-1/2">
-            <label className="w-11/12 block text-sm font-medium text-gray-700 mb-1">
+        <div className="w-full flex flex-col sm:flex-row">
+          <div className="w-full sm:w-1/2">
+            <label className="w-full sm:w-11/12 block text-sm font-medium text-gray-700 mb-1">
               قیمت:
               <input
                 type="number"
@@ -322,7 +322,7 @@ const EditProductModal = ({ show, productData, onClose }) => {
               />
             </label>
           </div>
-          <div className="w-1/2">
+          <div className="w-full sm:w-1/2">
             <label className=" block text-sm font-medium text-gray-700 mb-1">
               موجودی:
               <input
@@ -354,9 +354,9 @@ const EditProductModal = ({ show, productData, onClose }) => {
             onChange={(e) => setProductImages(e.target.files)}
           />
         </label>
-        <div className="w-2/4 mx-auto">
+        <div className="w-full sm:w-2/4 mx-auto mt-2">
           <button
-            className="bg-green-400 w-full hover:bg-green-500"
+            className="bg-green-400 w-full min-h-[44px] rounded-md hover:bg-green-500"
             type="submit">
             ویرایش محصول
           </button>

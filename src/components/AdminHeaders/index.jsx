@@ -1,6 +1,6 @@
 "use client";
 
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const NAV_ITEMS = [
   {
@@ -35,9 +35,32 @@ const NAV_ITEMS = [
   },
 ];
 
-export default function AdminSidebar() {
+/**
+ * Admin sidebar.
+ * - md and up: static column (always visible).
+ * - below md: off-canvas drawer sliding in from the right (RTL), toggled by
+ *   the hamburger button in AdministrationPanel's topbar.
+ */
+export default function AdminSidebar({ open = false, onClose = () => {} }) {
   return (
-    <aside className="hidden md:flex w-64 shrink-0 flex-col bg-slate-900 text-slate-300">
+    <>
+      {/* Mobile backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={[
+          "fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm transition-opacity md:hidden",
+          open ? "opacity-100" : "pointer-events-none opacity-0",
+        ].join(" ")}
+      />
+    <aside
+      id="admin-sidebar"
+      className={[
+        "fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto bg-slate-900 text-slate-300 shadow-2xl transition-transform duration-200",
+        "md:sticky md:top-0 md:z-auto md:h-screen md:w-64 md:max-w-none md:shrink-0 md:translate-x-0 md:shadow-none",
+        open ? "translate-x-0" : "translate-x-full",
+      ].join(" ")}
+    >
       {/* Brand */}
       <div className="flex items-center gap-3 px-5 py-6 border-b border-slate-800">
         <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
@@ -50,6 +73,16 @@ export default function AdminSidebar() {
           <p className="text-white font-bold leading-5">داروآنلاین</p>
           <p className="text-[11px] text-slate-400">پنل مدیریت</p>
         </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="بستن منو"
+          className="mr-auto inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white md:hidden"
+        >
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
 
       {/* Nav */}
@@ -61,6 +94,7 @@ export default function AdminSidebar() {
           <NavLink
             key={item.to}
             to={item.to}
+            onClick={onClose}
             className={({ isActive }) =>
               [
                 "group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all",
@@ -79,6 +113,18 @@ export default function AdminSidebar() {
             </span>
           </NavLink>
         ))}
+
+        {/* "Back to site" lives in the topbar on desktop; on mobile it moves here */}
+        <Link
+          to="/"
+          onClick={onClose}
+          className="sm:hidden flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-400 hover:bg-slate-800 hover:text-white border border-transparent"
+        >
+          <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          بازگشت به سایت
+        </Link>
       </nav>
 
       {/* Footer user chip */}
@@ -94,5 +140,6 @@ export default function AdminSidebar() {
         </div>
       </div>
     </aside>
+    </>
   );
 }
