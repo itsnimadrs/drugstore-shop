@@ -34,9 +34,9 @@ export default function PriceAvailabilityTable() {
     <>
       <p>{message}</p>
 
-      <div className="overflow-x-auto mb-10">
+      <div className="w-full overflow-x-auto mb-10">
         {products > 0 ? (
-          <Table>
+          <Table className="min-w-[480px]">
             <Table.Head className="align-middle text-center">
               <Table.HeadCell>موجودی</Table.HeadCell>
               <Table.HeadCell>قیمت</Table.HeadCell>

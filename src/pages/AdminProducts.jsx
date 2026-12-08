@@ -38,7 +38,7 @@ function EditModeTabs({ editMode, onChange, outOfStock }) {
             type="button"
             onClick={() => onChange(tab.key === "edit")}
             className={[
-              "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all",
+              "inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3 sm:px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all",
               active
                 ? tab.key === "edit"
                   ? "bg-amber-400 text-amber-950 shadow"
@@ -68,12 +68,12 @@ function StatCard({ label, value, tone, icon }) {
     violet: "bg-violet-50 text-violet-600 border-violet-200",
   };
   return (
-    <div className="flex items-center gap-4 rounded-2xl bg-white border border-slate-200 px-5 py-4 shadow-sm">
-      <div className={`w-11 h-11 rounded-xl border flex items-center justify-center ${tones[tone]}`}>
+    <div className="flex min-w-0 items-center gap-3 sm:gap-4 rounded-2xl bg-white border border-slate-200 px-3 py-3 sm:px-5 sm:py-4 shadow-sm">
+      <div className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl border flex items-center justify-center ${tones[tone]}`}>
         {icon}
       </div>
-      <div>
-        <p className="text-2xl font-extrabold text-slate-900 leading-6">
+      <div className="min-w-0">
+        <p className="break-all text-base sm:text-xl 2xl:text-2xl font-extrabold text-slate-900 leading-6">
           {value.toLocaleString("fa-IR")}
         </p>
         <p className="text-xs text-slate-500 mt-1">{label}</p>
@@ -120,7 +120,7 @@ export default function AdminProducts() {
             type="button"
             onClick={openAdd}
             className={[
-              "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-all shadow-sm",
+              "inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-sm font-bold whitespace-nowrap transition-all shadow-sm",
               editMode
                 ? "bg-emerald-600 text-white hover:bg-emerald-700 ring-2 ring-emerald-200"
                 : "bg-emerald-600/90 text-white hover:bg-emerald-700 opacity-70",
@@ -137,7 +137,7 @@ export default function AdminProducts() {
     >
       {/* Demo-mode banner */}
       {demoMode && !isLoading && (
-        <div className="mb-4 flex items-center gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 flex items-start sm:items-center gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M5.07 19H19a2 2 0 001.72-3L13.74 4.99a2 2 0 00-3.48 0l-6.98 12A2 2 0 005.07 19z" />
           </svg>
@@ -193,7 +193,7 @@ export default function AdminProducts() {
 
       {/* Edit-mode tab control */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white border border-slate-200 px-4 py-3 mb-4 shadow-sm">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <EditModeTabs editMode={editMode} onChange={setEditMode} outOfStock={stats.outOfStock} />
           {editMode && (
             <span className="inline-flex items-center gap-2 rounded-lg bg-amber-400/15 text-amber-700 px-3 py-1.5 text-xs font-bold border border-amber-300">

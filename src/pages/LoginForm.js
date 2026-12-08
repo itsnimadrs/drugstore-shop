@@ -66,12 +66,15 @@ export default function LoginForm(shouldNavigate) {
   };
 
   return (
-    <>
+    <div
+      dir="rtl"
+      className="min-h-screen w-full flex items-center justify-center bg-slate-100 px-4 py-8"
+    >
       <form
         onSubmit={onSubmit}
-        className="flex max-w-md flex-col gap-4 h-screen w-screen justify-center absolute left-[32%] border p-2 bg-gray-200"
+        className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm"
       >
-        <div className="flex flex-col justify-center text-center text-2xl mb-20">
+        <div className="flex flex-col justify-center text-center text-xl sm:text-2xl font-bold mb-4 sm:mb-8">
           ورود به پنل مدیریت
         </div>
         <div>
@@ -88,23 +91,24 @@ export default function LoginForm(shouldNavigate) {
           <TextInput
             id="password1"
             type="password"
+            placeholder="password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
         <div className="flex items-center gap-2 mt-4">
-          <Checkbox id="remember" />
-          <Label htmlFor="remember">مرا به خاطر بسپار</Label>
+          <Checkbox id="remember" className="h-5 w-5" />
+          <Label htmlFor="remember" className="py-1">مرا به خاطر بسپار</Label>
         </div>
         <Button onSubmit={onSubmit} className="mt-6 w-full" gradientMonochrome="teal" type="submit">
           ورود
         </Button>
         {formError && <div className="text-red-500">{formError}</div>}
-        <div className="text-lg underline p-2 flex justify-center">
-          <Link to="/">بازگشت به سایت</Link>
+        <div className="text-base sm:text-lg underline flex justify-center">
+          <Link to="/" className="inline-block px-3 py-2">بازگشت به سایت</Link>
         </div>
       </form>
-    </>
+    </div>
   );
 }
